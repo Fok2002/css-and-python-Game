@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Code Quest — Learn CSS &amp; Python (Levels 1–3)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation & Progress Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="28" height="28">
+            <rect x="4" y="6" width="28" height="22" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+            <circle cx="13" cy="17" r="3" fill="#38bdf8"/>
+            <circle cx="23" cy="17" r="3" fill="#4ade80"/>
+            <path d="M12 24h12" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+            <line x1="18" y1="2" x2="18" y2="6" stroke="#38bdf8" stroke-width="2"/>
+            <circle cx="18" cy="2" r="2" fill="#facc15"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Code Quest</h1>
+          <span class="subtitle">CSS &amp; Python Academy</span>
+        </div>
+      </div>
+
+      <nav class="level-nav" aria-label="Level navigation">
+        <button class="level-pill active" data-level="1">
+          <span class="lvl-num">Lv 1</span>
+          <span class="lvl-name">Boot Core</span>
+          <span class="lvl-status" id="lvl-status-1">0/2</span>
+        </button>
+        <button class="level-pill" data-level="2">
+          <span class="lvl-num">Lv 2</span>
+          <span class="lvl-name">Laser Bridge</span>
+          <span class="lvl-status" id="lvl-status-2">0/2</span>
+        </button>
+        <button class="level-pill" data-level="3">
+          <span class="lvl-num">Lv 3</span>
+          <span class="lvl-name">Vault Gate</span>
+          <span class="lvl-status" id="lvl-status-3">0/2</span>
+        </button>
+      </nav>
+
+      <div class="hud-stats">
+        <div class="xp-badge" title="Total XP earned">
+          <span class="xp-icon">★</span>
+          <span id="xp-value">0</span> XP
+        </div>
+        <button id="reset-progress-btn" class="ghost-btn" title="Reset all saved progress">Reset All</button>
+      </div>
+    </header>
+
+    <!-- Main Split Workspace -->
+    <main class="workspace">
+      <!-- Left Pane: Briefing, Guide, Code Editor -->
+      <section class="editor-pane">
+        <div class="stage-tabs">
+          <button class="stage-tab active" data-stage="css" id="tab-css">
+            <span class="lang-dot css-dot"></span>
+            Part A: CSS
+            <span class="check-badge" id="badge-css">○</span>
+          </button>
+          <button class="stage-tab" data-stage="python" id="tab-python">
+            <span class="lang-dot py-dot"></span>
+            Part B: Python
+            <span class="check-badge" id="badge-python">○</span>
+          </button>
+        </div>
+
+        <div class="mission-card">
+          <div class="mission-header">
+            <span class="mission-tag" id="mission-tag">LEVEL 1 • CSS</span>
+            <h2 id="mission-title">Power Up the Energy Core</h2>
+          </div>
+          <p id="mission-desc" class="mission-desc"></p>
+
+          <details class="guide-drawer" open>
+            <summary>Quick Reference &amp; Hints</summary>
+            <div class="guide-content">
+              <div id="cheat-sheet" class="cheat-sheet"></div>
+              <div class="hint-controls">
+                <button id="hint-btn" class="secondary-btn" type="button">Show Hint</button>
+                <button id="solution-btn" class="ghost-btn" type="button">Reveal Solution</button>
+              </div>
+              <div id="hint-box" class="hint-box hidden"></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="code-panel">
+          <div class="code-toolbar">
+            <span id="editor-filename" class="filename">style.css</span>
+            <div class="toolbar-actions">
+              <button id="reset-code-btn" class="ghost-btn" type="button">Reset Code</button>
+              <button id="run-btn" class="primary-btn" type="button">▶ Run Code <kbd>Ctrl+Enter</kbd></button>
+            </div>
+          </div>
+          <div class="editor-wrapper">
+            <div id="line-numbers" class="line-numbers" aria-hidden="true">1</div>
+            <textarea
+              id="code-editor"
+              class="code-editor"
+              spellcheck="false"
+              autocapitalize="off"
+              autocomplete="off"
+              autocorrect="off"
+              aria-label="Code editor"
+            ></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Pane: Live Visual Stage, Objectives, Console -->
+      <section class="stage-pane">
+        <div class="stage-header">
+          <span class="stage-title" id="stage-title">Live Lab Preview</span>
+          <span class="stage-state" id="stage-state">In Progress</span>
+        </div>
+
+        <div class="visual-stage" id="visual-stage">
+          <!-- CSS Stage uses an isolated iframe -->
+          <iframe id="css-iframe" class="css-iframe" title="CSS Live Preview"></iframe>
+
+          <!-- Python Stage uses an interactive visual canvas + console -->
+          <div id="python-stage" class="python-stage hidden"></div>
+
+          <!-- Celebration banner overlay -->
+          <div id="clear-banner" class="clear-banner hidden">
+            <div class="clear-card">
+              <div class="clear-badge">STAGE CLEARED!</div>
+              <h3 id="clear-heading">Awesome work!</h3>
+              <p id="clear-message">PyBot is ready for the next challenge.</p>
+              <button id="next-stage-btn" class="primary-btn" type="button">Continue →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Objectives Checklist -->
+        <div class="objectives-panel">
+          <h3>Mission Checklist</h3>
+          <ul id="objectives-list" class="objectives-list"></ul>
+        </div>
+
+        <!-- Output / Console -->
+        <div class="console-panel">
+          <div class="console-header">
+            <span>Output Console</span>
+            <span id="console-status" class="console-status">Ready</span>
+          </div>
+          <pre id="console-output" class="console-output">Click "Run Code" (or press Ctrl+Enter) to test your solution.</pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <script src="pythonRunner.js"></script>
+  <script src="levels.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
